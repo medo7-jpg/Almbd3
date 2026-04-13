@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>المبدع في الرياضة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#050810;--surface:#0b0f1a;--surface2:#111827;--surface3:#1a2235;
+  --border:#1e2d40;--border2:#243347;
+  --primary:#4f8ef7;--primary2:#2563eb;--primary-glow:#4f8ef720;
+  --gold:#f5a623;--gold2:#d97706;--gold-glow:#f5a62318;
+  --green:#22c55e;--red:#f43f5e;--purple:#a78bfa;
+  --text:#f0f4ff;--muted:#64748b;--muted2:#94a3b8;
+  --radius:14px;--shadow:0 8px 32px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 10% 20%,#1a3a6f14,transparent),
+             radial-gradient(ellipse 60% 40% at 90% 80%,#2d1b6914,transparent),
+             radial-gradient(ellipse 50% 60% at 50% 50%,#06234010,transparent)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(5,8,16,.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,.4)}
+.nav-inner{max-width:1300px;margin:0 auto;padding:0 20px;height:66px;display:flex;align-items:center;gap:12px}
+.logo-wrap{display:flex;align-items:center;gap:11px;cursor:pointer;text-decoration:none;color:inherit}
+.logo-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4f8ef7,#a78bfa);display:grid;place-items:center;font-size:22px;flex-shrink:0;box-shadow:0 0 18px #4f8ef740}
+.logo-txt{font-family:'Tajawal',sans-serif;font-weight:900;font-size:17px;line-height:1.1}
+.logo-txt small{color:var(--gold);font-size:11px;font-weight:700;display:block}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto}
+.nb{background:transparent;border:none;color:var(--muted);padding:8px 12px;border-radius:10px;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px}
+.nb:hover{background:var(--surface2);color:var(--text)}
+.nb.active{background:linear-gradient(135deg,var(--primary-glow),transparent);color:var(--primary);border:1px solid var(--primary-glow)}
+.nb .nb-icon{font-size:15px}
+#userArea{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.user-pill{background:var(--surface2);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px}
+.udot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+
+/* PAGES */
+.page{display:none;max-width:1300px;margin:0 auto;padding:24px 20px;position:relative;z-index:1}
+.page.active{display:block}
+
+/* HERO */
+.hero{border-radius:22px;overflow:hidden;position:relative;margin-bottom:28px;background:linear-gradient(135deg,#080d1e,#111b3a);border:1px solid var(--border2);display:flex;align-items:center;min-height:280px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 50%,#4f8ef720,transparent 60%),radial-gradient(circle at 80%25%,#a78bfa15,transparent 50%);pointer-events:none}
+.hero-c{padding:44px;position:relative;z-index:2;flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:#4f8ef718;border:1px solid #4f8ef730;padding:5px 13px;border-radius:999px;font-size:12px;color:var(--primary);font-weight:700;margin-bottom:16px}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(26px,4.5vw,50px);font-weight:900;line-height:1.15;margin-bottom:12px}
+.hero h1 .shine{background:linear-gradient(135deg,var(--gold),#fb923c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted2);font-size:15px;max-width:520px;line-height:1.85;margin-bottom:24px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-emoji{flex:0 0 260px;display:grid;place-items:center;font-size:130px;opacity:.7;padding:20px}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.s-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center;transition:.3s;cursor:default}
+.s-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.s-num{font-family:'Tajawal',sans-serif;font-size:30px;font-weight:900;color:var(--primary)}
+.s-lbl{color:var(--muted);font-size:12px;margin-top:3px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:11px;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;cursor:pointer;border:none;transition:.22s;text-decoration:none;white-space:nowrap}
+.bp{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;box-shadow:0 4px 18px var(--primary-glow)}
+.bp:hover{transform:translateY(-1px);box-shadow:0 6px 24px #4f8ef750}
+.bg{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 4px 18px var(--gold-glow)}
+.bg:hover{transform:translateY(-1px)}
+.bo{background:transparent;border:1px solid var(--border2);color:var(--text)}
+.bo:hover{border-color:var(--primary);color:var(--primary)}
+.bgh{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.bgh:hover{border-color:var(--primary)}
+.bsm{padding:7px 13px;font-size:12px}
+.bfl{width:100%;justify-content:center}
+.bdanger{background:#f43f5e18;border:1px solid #f43f5e30;color:var(--red)}
+
+/* CARD */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:.2s}
+.card:hover{border-color:var(--border2)}
+.card h3{font-family:'Tajawal',sans-serif;font-weight:900;font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.g2{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.g2{grid-template-columns:1fr 1fr}}
+.g3{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:1050px){.g3{grid-template-columns:repeat(3,1fr)}}
+.sec-title{font-family:'Tajawal',sans-serif;font-weight:900;font-size:20px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+
+/* FORM */
+.fg{margin-bottom:14px}
+label{display:block;color:var(--muted2);font-size:12px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:11px 13px;border-radius:11px;font-family:'Cairo',sans-serif;font-size:13px;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+select option{background:var(--surface)}
+.msg{padding:11px 15px;border-radius:10px;font-weight:700;font-size:13px;margin-top:10px}
+.msg.ok{background:#22c55e18;border:1px solid #22c55e30;color:var(--green)}
+.msg.err{background:#f43f5e18;border:1px solid #f43f5e30;color:var(--red)}
+.msg.info{background:var(--primary-glow);border:1px solid #4f8ef730;color:var(--primary)}
+
+/* BADGE */
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.bg-g{background:#22c55e18;color:var(--green);border:1px solid #22c55e30}
+.bg-r{background:#f43f5e18;color:var(--red);border:1px solid #f43f5e30}
+.bg-gold{background:var(--gold-glow);color:var(--gold);border:1px solid #f5a62330}
+.bg-b{background:var(--primary-glow);color:var(--primary);border:1px solid #4f8ef730}
+.bg-gray{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+
+/* VIDEO PLAYER */
+.vplayer-wrap{position:relative;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--border2)}
+.vplayer-wrap video{width:100%;display:block;max-height:500px}
+.vid-watermark{position:absolute;pointer-events:none;z-index:10;font-size:13px;font-weight:700;color:rgba(255,255,255,.18);padding:6px 12px;border-radius:6px;user-select:none;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.vid-blackout{position:absolute;inset:0;background:#000;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.vid-blackout.show{display:flex}
+.vid-ctrl{padding:12px 16px;background:var(--surface2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.quality-sel{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:8px;font-size:12px;font-family:'Cairo',sans-serif}
+.speed-sel{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:8px;font-size:12px;font-family:'Cairo',sans-serif}
+
+/* EXAM PLAYER */
+.exam-player{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.exam-hdr{padding:16px 20px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.exam-progress{display:flex;gap:4px;margin-bottom:20px;flex-wrap:wrap}
+.ep-dot{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:grid;place-items:center;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;flex-shrink:0}
+.ep-dot.done{background:#22c55e20;border-color:var(--green);color:var(--green)}
+.ep-dot.wrong{background:#f43f5e18;border-color:var(--red);color:var(--red)}
+.ep-dot.current{background:var(--primary-glow);border-color:var(--primary);color:var(--primary)}
+.q-img-wrap{text-align:center;margin-bottom:18px}
+.q-img-wrap img{max-width:100%;border-radius:10px;border:1px solid var(--border)}
+.choice-btn{width:100%;text-align:right;padding:13px 16px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:11px;font-family:'Cairo',sans-serif;font-size:14px;cursor:pointer;transition:.2s;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.choice-btn:hover{border-color:var(--primary);background:var(--primary-glow)}
+.choice-btn.selected{border-color:var(--primary);background:var(--primary-glow);color:var(--primary)}
+.choice-btn.correct{border-color:var(--green);background:#22c55e18;color:var(--green)}
+.choice-btn.wrong-ans{border-color:var(--red);background:#f43f5e18;color:var(--red)}
+.choice-letter{width:26px;height:26px;border-radius:7px;background:var(--border);display:grid;place-items:center;font-weight:900;font-size:12px;flex-shrink:0}
+
+/* LESSONS TABS */
+.ltabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap}
+.ltab{background:transparent;border:none;color:var(--muted);padding:8px 16px;border-radius:8px;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}
+.ltab.active{background:var(--primary-glow);color:var(--primary);border:1px solid #4f8ef730}
+.ltab:hover{color:var(--text)}
+.lesson-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.3s}
+.lesson-card:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.lc-head{padding:18px;display:flex;align-items:center;gap:14px}
+.lc-num{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--purple));display:grid;place-items:center;font-family:'Tajawal',sans-serif;font-size:20px;font-weight:900;flex-shrink:0}
+.lc-info h4{font-weight:900;margin-bottom:3px}
+.lc-info p{color:var(--muted);font-size:12px}
+.lc-body{padding:0 18px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lc-lock{padding:16px 18px;background:var(--bg);display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+
+/* ASK PAGE */
+.ask-threads{display:flex;flex-direction:column;gap:10px;max-height:500px;overflow-y:auto;padding-left:4px}
+.ask-threads::-webkit-scrollbar{width:4px}
+.ask-threads::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.thread-card{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:.2s}
+.thread-card:hover{border-color:var(--primary)}
+.thread-card.unread{border-right:3px solid var(--primary)}
+.thr-q{font-weight:700;font-size:14px;margin-bottom:6px}
+.thr-meta{color:var(--muted);font-size:12px}
+.thr-reply{background:var(--bg);border-radius:10px;padding:12px;margin-top:10px;border:1px solid var(--border2)}
+.img-thumb{width:70px;height:50px;object-fit:cover;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.notif-bell{position:relative;cursor:pointer}
+.notif-dot{position:absolute;top:-3px;left:-3px;width:10px;height:10px;background:var(--red);border-radius:50%;border:2px solid var(--bg);display:none}
+.notif-dot.show{display:block}
+.notif-panel{position:absolute;top:48px;left:0;width:320px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);z-index:200;display:none;overflow:hidden}
+.notif-panel.open{display:block}
+.notif-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:.15s}
+.notif-item:hover{background:var(--surface2)}
+.notif-item.unread{background:var(--primary-glow)}
+
+/* PAY */
+.vf-box{background:linear-gradient(135deg,#1a0000,#2d0000);border:1px solid #f43f5e30;border-radius:var(--radius);padding:22px;text-align:center;margin:14px 0}
+.vf-num{font-family:'Tajawal',sans-serif;font-size:34px;font-weight:900;color:#f43f5e;letter-spacing:2px;margin:6px 0}
+.proof-drop{border:2px dashed var(--border);border-radius:var(--radius);padding:28px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg)}
+.proof-drop:hover{border-color:var(--primary);background:var(--primary-glow)}
+.pstep{flex:1;padding:9px;border-radius:9px;background:var(--surface2);border:1px solid var(--border);text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.pstep.active{background:var(--primary-glow);border-color:var(--primary);color:var(--primary)}
+.pstep.done{background:#22c55e18;border-color:#22c55e30;color:var(--green)}
+
+/* SCORES */
+.stbl{width:100%;border-collapse:collapse}
+.stbl th{background:linear-gradient(135deg,#0a0f1e,#131a30);color:var(--text);padding:11px;text-align:center;font-size:12px}
+.stbl td{padding:11px;border-bottom:1px solid var(--border);text-align:center;font-size:13px}
+.stbl tr:hover td{background:var(--surface2)}
+.pbar{height:5px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:3px}
+.pbar-f{height:100%;background:linear-gradient(90deg,var(--primary),var(--purple));border-radius:3px}
+
+/* AUTH MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:200;display:none;place-items:center}
+.overlay.open{display:grid}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:34px;width:min(460px,96vw);max-height:92vh;overflow-y:auto;position:relative}
+.modal::-webkit-scrollbar{width:3px}
+.modal-x{position:absolute;top:14px;left:14px;background:transparent;border:1px solid var(--border);color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px}
+.atabs{display:flex;gap:3px;background:var(--bg);border-radius:11px;padding:4px;margin-bottom:22px}
+.atab{flex:1;padding:9px;text-align:center;background:transparent;border:none;color:var(--muted);font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;cursor:pointer;border-radius:9px;transition:.2s}
+.atab.active{background:var(--surface);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+
+/* TOAST */
+.tc{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:7px;z-index:999}
+.ti{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:var(--shadow);animation:sIn .3s ease;display:flex;align-items:center;gap:9px;max-width:300px}
+@keyframes sIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  .hero{flex-direction:column}
+  .hero-emoji{display:none}
+  .hero-c{padding:26px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .nav-links .nb span{display:none}
+}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-inner">
+    <a class="logo-wrap" onclick="navTo('home')">
+      <div class="logo-icon">📐</div>
+      <div class="logo-txt">المبدع في الرياضة<small>منصة تعليمية احترافية</small></div>
+    </a>
+    <div class="nav-links">
+      <button class="nb active" data-page="home" onclick="navTo('home')"><span class="nb-icon">🏠</span><span>الرئيسية</span></button>
+      <button class="nb" data-page="lessons" onclick="navTo('lessons')"><span class="nb-icon">📚</span><span>الدروس</span></button>
+      <button class="nb" data-page="exams" onclick="navTo('exams')"><span class="nb-icon">📝</span><span>الامتحانات</span></button>
+      <button class="nb" data-page="ask" onclick="navTo('ask')"><span class="nb-icon">💬</span><span>اسأل يا مبدع</span></button>
+      <button class="nb" data-page="scores" onclick="navTo('scores')"><span class="nb-icon">🏆</span><span>درجاتي</span></button>
+      <button class="nb" data-page="payment" onclick="navTo('payment')"><span class="nb-icon">💳</span><span>الاشتراك</span></button>
+    </div>
+    <!-- NOTIF BELL -->
+    <div class="notif-bell" onclick="toggleNotifPanel()">
+      <button class="bgh btn bsm" style="font-size:18px;padding:7px 10px">🔔</button>
+      <div class="notif-dot" id="notifDot"></div>
+      <div class="notif-panel" id="notifPanel">
+        <div style="padding:12px 16px;font-weight:900;border-bottom:1px solid var(--border);font-size:14px">الإشعارات</div>
+        <div id="notifList"><div style="padding:16px;color:var(--muted);font-size:13px;text-align:center">لا توجد إشعارات جديدة</div></div>
+      </div>
+    </div>
+    <div id="userArea">
+      <button class="btn bp bsm" onclick="openAuth('login')">دخول</button>
+      <button class="btn bo bsm" onclick="openAuth('register')">حساب جديد</button>
+    </div>
+  </div>
+</header>
+
+<div class="tc" id="tc"></div>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeAuth()">✕</button>
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:44px">📐</div>
+      <div style="font-family:'Tajawal',sans-serif;font-weight:900;font-size:20px">المبدع في الرياضة</div>
+    </div>
+    <div class="atabs">
+      <button class="atab active" id="atLogin" onclick="swAuth('login')">تسجيل الدخول</button>
+      <button class="atab" id="atReg" onclick="swAuth('register')">حساب جديد</button>
+    </div>
+    <!-- LOGIN -->
+    <div id="fLogin">
+      <div class="fg"><label>البريد الإلكتروني</label><input id="l_email" type="email" placeholder="example@gmail.com"/></div>
+      <div class="fg"><label>كلمة المرور</label><input id="l_pass" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+      <button class="btn bp bfl" onclick="doLogin()">دخول 🚀</button>
+      <div id="lMsg"></div>
+    </div>
+    <!-- REGISTER -->
+    <div id="fReg" style="display:none">
+      <div class="g2" style="gap:10px">
+        <div class="fg"><label>اسم الطالب</label><input id="r_name" placeholder="الاسم الرباعي"/></div>
+        <div class="fg"><label>اسم ولي الأمر</label><input id="r_guard" placeholder="اسم الولي"/></div>
+      </div>
+      <div class="g2" style="gap:10px">
+        <div class="fg"><label>هاتف الطالب</label><input id="r_sp" placeholder="01XXXXXXXXX"/></div>
+        <div class="fg"><label>هاتف الولي</label><input id="r_gp" placeholder="01XXXXXXXXX"/></div>
+      </div>
+      <div class="fg"><label>المرحلة الدراسية</label>
+        <select id="r_stage">
+          <option value="">— اختر المرحلة —</option>
+          <option>أولى إعدادي</option><option>ثانية إعدادي</option><option>ثالثة إعدادي</option>
+          <option>أولى ثانوي</option><option>ثانية ثانوي</option><option>ثالثة ثانوي</option>
+        </select>
+      </div>
+      <div class="fg"><label>البريد الإلكتروني</label><input id="r_email" type="email" placeholder="example@gmail.com"/></div>
+      <div class="g2" style="gap:10px">
+        <div class="fg"><label>كلمة المرور</label><input id="r_pass" type="password" placeholder="6 أحرف على الأقل"/></div>
+        <div class="fg"><label>تأكيد المرور</label><input id="r_pass2" type="password" placeholder="أعد الكتابة"/></div>
+      </div>
+      <button class="btn bg bfl" onclick="doRegister()">إنشاء الحساب ✨</button>
+      <div id="rMsg"></div>
+      <div id="verifyBlk" style="display:none;margin-top:14px">
+        <div class="fg"><label>كود التفعيل (أُرسل لبريدك)</label><input id="vCode" placeholder="xxxx"/></div>
+        <button class="btn bp bfl" onclick="doVerify()">تفعيل الحساب</button>
+        <div id="vMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="overlay" id="vidModal">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;width:min(900px,97vw);max-height:95vh;overflow:hidden;position:relative">
+    <button class="modal-x" onclick="closeVid()" style="z-index:30">✕</button>
+    <div id="vidTitle" style="padding:14px 20px;font-weight:900;border-bottom:1px solid var(--border);font-family:'Tajawal',sans-serif;font-size:16px"></div>
+    <div class="vplayer-wrap" style="border-radius:0">
+      <video id="mainVid" controlsList="nodownload" oncontextmenu="return false" playsinline></video>
+      <div class="vid-watermark" id="vidWM"></div>
+      <div class="vid-blackout" id="vidBlackout">
+        <div style="font-size:48px">🚫</div>
+        <div style="font-weight:900;font-size:18px">تم إيقاف الفيديو</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:4px">التسجيل والتصوير ممنوع</div>
+      </div>
+    </div>
+    <div class="vid-ctrl">
+      <span style="font-size:12px;color:var(--muted)">الجودة:</span>
+      <select class="quality-sel" id="qualSel" onchange="changeQuality()">
+        <option value="auto">تلقائي</option>
+        <option value="1080">1080p HD</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+      </select>
+      <span style="font-size:12px;color:var(--muted);margin-inline-start:12px">السرعة:</span>
+      <select class="speed-sel" id="speedSel" onchange="changeSpeed()">
+        <option value="0.5">0.5×</option>
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+      <div style="margin-inline-start:auto;font-size:12px;color:var(--muted)" id="vidStudentInfo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM MODAL -->
+<div class="overlay" id="examModal">
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;width:min(700px,97vw);max-height:95vh;overflow-y:auto;position:relative">
+    <button class="modal-x" onclick="closeExam()">✕</button>
+    <div class="exam-player">
+      <div class="exam-hdr">
+        <div>
+          <div id="examTitle" style="font-weight:900;font-family:'Tajawal',sans-serif;font-size:17px"></div>
+          <div id="examSubtitle" style="color:var(--muted);font-size:12px;margin-top:2px"></div>
+        </div>
+        <div id="examTimer" style="font-family:'Tajawal',sans-serif;font-size:22px;font-weight:900;color:var(--gold)"></div>
+      </div>
+      <div style="padding:20px">
+        <div class="exam-progress" id="examDots"></div>
+        <div id="examQBody"></div>
+        <div style="display:flex;gap:10px;justify-content:space-between;margin-top:16px">
+          <button class="btn bgh bsm" id="examPrev" onclick="examNav(-1)">→ السابق</button>
+          <button class="btn bp bsm" id="examNext" onclick="examNav(1)">التالي ←</button>
+        </div>
+        <div id="examSubmitArea" style="display:none;margin-top:14px">
+          <button class="btn bg bfl" onclick="submitExam()">تسليم الامتحان 📤</button>
+        </div>
+        <div id="examResult" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ HOME PAGE ══════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-c">
+      <div class="hero-badge">⭐ المنصة التعليمية الأولى في الرياضيات</div>
+      <h1>مرحباً بك في<br/><span class="shine">المبدع في الرياضة</span></h1>
+      <p>تعلّم الرياضيات مع فيديوهات شرح احترافية، امتحانات تفاعلية، ونظام متابعة شامل</p>
+      <div class="hero-btns">
+        <button class="btn bp" onclick="navTo('lessons')">ابدأ التعلم 🚀</button>
+        <button class="btn bg" onclick="navTo('ask')">اسأل يا مبدع 💬</button>
+      </div>
+    </div>
+    <div class="hero-emoji">🧮</div>
+  </div>
+  <div class="stats-row">
+    <div class="s-card"><div class="s-num">12</div><div class="s-lbl">درس متاح</div></div>
+    <div class="s-card"><div class="s-num">4.9 ⭐</div><div class="s-lbl">تقييم المنصة</div></div>
+    <div class="s-card"><div class="s-num">24/7</div><div class="s-lbl">دعم متواصل</div></div>
+  </div>
+  <div class="sec-title">⚡ مميزات المنصة</div>
+  <div class="g3" style="margin-bottom:28px">
+    <div class="card"><div style="font-size:38px;margin-bottom:10px">🎬</div><h3 style="display:block;margin-bottom:7px">فيديوهات شرح</h3><p style="color:var(--muted);font-size:13px;line-height:1.8">دروس فيديو مرتبة حسب مرحلتك — مع حماية كاملة من التحميل</p></div>
+    <div class="card"><div style="font-size:38px;margin-bottom:10px">📝</div><h3 style="display:block;margin-bottom:7px">امتحانات تفاعلية</h3><p style="color:var(--muted);font-size:13px;line-height:1.8">قياس مستواك مع كل درس، تصحيح فوري وشرح الإجابات الصحيحة</p></div>
+    <div class="card"><div style="font-size:38px;margin-bottom:10px">💬</div><h3 style="display:block;margin-bottom:7px">اسأل يا مبدع</h3><p style="color:var(--muted);font-size:13px;line-height:1.8">ابعت سؤالك أو صورته والمستر يرد عليك مباشرة بالشرح</p></div>
+  </div>
+  <div class="sec-title">🎁 العروض الحالية</div>
+  <div id="homeOffers" class="g2"></div>
+</div>
+
+<!-- ══════ LESSONS PAGE ══════ -->
+<div id="page-lessons" class="page">
+  <div class="sec-title">📚 الدروس والفيديوهات</div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+    <div id="stageLabel" style="background:var(--primary-glow);border:1px solid #4f8ef730;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--primary)"></div>
+    <div id="payStatusBadge" class="bdg bg-gray">⏳ غير مشترك</div>
+    <div style="margin-inline-start:auto"></div>
+  </div>
+  <!-- TABS: Videos / Exams -->
+  <div class="ltabs">
+    <button class="ltab active" id="ltab-vids" onclick="switchLessonTab('vids')">🎬 الفيديوهات</button>
+    <button class="ltab" id="ltab-exams" onclick="switchLessonTab('exams')">📝 الامتحانات</button>
+  </div>
+  <div id="lessonsVidGrid" class="g2"></div>
+  <div id="lessonsExamGrid" class="g2" style="display:none"></div>
+</div>
+
+<!-- ══════ EXAMS PAGE ══════ -->
+<div id="page-exams" class="page">
+  <div class="sec-title">📝 الامتحانات</div>
+  <div style="margin-bottom:16px;color:var(--muted);font-size:13px">جميع الامتحانات المتاحة لمرحلتك</div>
+  <div id="allExamsGrid" class="g2"></div>
+</div>
+
+<!-- ══════ ASK PAGE ══════ -->
+<div id="page-ask" class="page">
+  <div class="sec-title">💬 اسأل يا مبدع</div>
+  <div class="g2" style="gap:20px">
+    <div>
+      <!-- SEND QUESTION -->
+      <div class="card" style="margin-bottom:16px">
+        <h3>✏️ ابعت سؤالك</h3>
+        <div class="fg"><textarea id="askText" rows="4" placeholder="اكتب سؤالك هنا..." style="resize:vertical"></textarea></div>
+        <div class="fg">
+          <label>أو ارفع صورة للسؤال</label>
+          <input type="file" id="askImg" accept="image/*" style="padding:8px"/>
+        </div>
+        <div class="fg">
+          <label>أو ارفع رسالة صوتية</label>
+          <input type="file" id="askAudio" accept="audio/*" style="padding:8px"/>
+        </div>
+        <button class="btn bp bfl" onclick="sendQuestion()">إرسال السؤال 📨</button>
+        <div id="askMsg"></div>
+      </div>
+      <!-- WHATSAPP -->
+      <div class="card" style="background:linear-gradient(135deg,#0a1f0a,#0d2b0d);border-color:#22c55e30">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="font-size:36px">📱</div>
+          <div>
+            <div style="font-weight:900;font-size:15px;color:var(--green)">تواصل معنا على واتساب</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px">للاستفسار والدعم الفوري</div>
+          </div>
+        </div>
+        <a href="https://wa.me/201108494950" target="_blank" class="btn bfl" style="background:#22c55e;color:#fff;margin-top:14px;text-decoration:none">
+          <span style="font-size:18px">💬</span> تواصل على واتساب — 01108494950
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>📬 ردود المستر</h3>
+        <div class="ask-threads" id="askThreads">
+          <div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">سجل دخولك لعرض أسئلتك وردود المستر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ SCORES PAGE ══════ -->
+<div id="page-scores" class="page">
+  <div class="sec-title">🏆 درجاتي ونتائجي</div>
+  <div class="g2" style="gap:16px;margin-bottom:20px">
+    <div class="card">
+      <h3>📈 ملخص الأداء</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+          <div style="font-size:26px;font-weight:900;color:var(--primary)" id="sc_total">0</div>
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">إجمالي الدرجات</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+          <div style="font-size:26px;font-weight:900;color:var(--gold)" id="sc_avg">0%</div>
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">المتوسط</div>
+        </div>
+        <div style="text-align:center;padding:12px;background:var(--bg);border-radius:10px">
+          <div style="font-size:26px;font-weight:900;color:var(--green)" id="sc_cnt">0</div>
+          <div style="color:var(--muted);font-size:11px;margin-top:3px">امتحانات أُديت</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📅 حالة الاشتراك</h3>
+      <div id="subStatus" style="text-align:center;padding:16px">
+        <div style="font-size:40px;margin-bottom:6px">❌</div>
+        <div style="font-weight:900;color:var(--red)">غير مشترك هذا الشهر</div>
+        <button class="btn bp bsm" style="margin-top:10px" onclick="navTo('payment')">اشترك الآن</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h3 style="margin:0">📋 سجل الامتحانات</h3>
+      <button class="btn bgh bsm" onclick="exportScores()">⬇️ تصدير CSV</button>
+    </div>
+    <div id="scoresTable"></div>
+  </div>
+</div>
+
+<!-- ══════ PAYMENT PAGE ══════ -->
+<div id="page-payment" class="page">
+  <div class="sec-title">💳 الاشتراك الشهري</div>
+  <div class="g2" style="gap:20px">
+    <div class="card">
+      <h3>📲 خطوات الاشتراك</h3>
+      <div style="display:flex;gap:4px;margin-bottom:20px" id="paySteps">
+        <div class="pstep active">1. تحويل</div>
+        <div class="pstep">2. إثبات</div>
+        <div class="pstep">3. تأكيد</div>
+      </div>
+      <div class="vf-box">
+        <div style="color:#f43f5e;font-weight:700;font-size:12px">💳 فودافون كاش</div>
+        <div class="vf-num">01099999999</div>
+        <div style="color:var(--muted);font-size:12px">اسم الحساب: مستر عادل</div>
+      </div>
+      <div style="background:var(--bg);border-radius:11px;padding:14px;margin-bottom:14px;border:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="color:var(--muted);font-size:13px">الشهر الحالي</span>
+          <span style="font-weight:700" id="curMonthTxt"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span style="color:var(--muted);font-size:13px">رسوم الاشتراك</span>
+          <span style="font-weight:900;color:var(--gold)">150 جنيه</span>
+        </div>
+      </div>
+      <div class="fg"><label>رقم الهاتف الذي حوّل منه</label><input id="payPhone" placeholder="01XXXXXXXXX"/></div>
+      <div class="fg">
+        <label>صورة إثبات التحويل</label>
+        <div class="proof-drop" onclick="document.getElementById('proofFile').click()">
+          <div id="proofPrev"><div style="font-size:36px;margin-bottom:6px">📷</div><div style="font-weight:700">اضغط لرفع الصورة</div><div style="color:var(--muted);font-size:12px;margin-top:3px">JPG, PNG — حتى 5MB</div></div>
+        </div>
+        <input type="file" id="proofFile" accept="image/*" style="display:none" onchange="prevProof(this)"/>
+      </div>
+      <button class="btn bg bfl" onclick="submitPayment()">إرسال طلب الدفع ✅</button>
+      <div id="payMsg"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <h3>📋 حالة الطلبات</h3>
+        <div id="payHistory"></div>
+      </div>
+      <div class="card">
+        <h3>🎁 العروض الحالية</h3>
+        <div id="payOffers"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══ STORAGE KEYS ══
+const SK='ALBDA3_USER_v2', PK='ALBDA3_PAYMENTS_v1', VK='ALBDA3_VIDEOS_v1';
+const EK='ALBDA3_EXAMS_v1', OK='ALBDA3_OFFERS_v1', UP='ALBDA3_USED_PROOFS_v1';
+const QK='ALBDA3_QUESTIONS_v1', NK='ALBDA3_NOTIFS_v1';
+
+let CU=null; // current user
+const curMonth=new Date().toISOString().slice(0,7);
+const MN={'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'};
+function fmtM(m){const[y,mo]=m.split('-');return(MN[mo]||mo)+' '+y;}
+
+// ══ LOAD/SAVE ══
+const ls=k=>JSON.parse(localStorage.getItem(k)||'[]');
+const lso=k=>JSON.parse(localStorage.getItem(k)||'{}');
+const sv=(k,d)=>localStorage.setItem(k,JSON.stringify(d));
+const loadUsers=()=>ls(SK), saveUsers=d=>sv(SK,d);
+const loadPayments=()=>ls(PK), loadVideos=()=>ls(VK);
+const loadExams=()=>ls(EK), loadOffers=()=>ls(OK)||[];
+const loadQuestions=()=>ls(QK), saveQuestions=d=>sv(QK,d);
+const loadNotifs=()=>ls(NK), saveNotifs=d=>sv(NK,d);
+
+// ══ NAVIGATION ══
+function navTo(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('active'));
+  const pg=document.getElementById('page-'+p);
+  if(pg)pg.classList.add('active');
+  const btn=document.querySelector(`[data-page="${p}"]`);
+  if(btn)btn.classList.add('active');
+  if(p==='lessons'){renderLessons();}
+  if(p==='exams'){renderAllExams();}
+  if(p==='ask'){renderThreads();}
+  if(p==='scores'){renderScores();}
+  if(p==='payment'){renderPayHistory();renderPayOffers();document.getElementById('curMonthTxt').textContent=fmtM(curMonth);}
+  if(p==='home'){renderHomeOffers();}
+  document.querySelectorAll('.notif-panel').forEach(x=>x.classList.remove('open'));
+}
+
+// ══ AUTH ══
+function openAuth(t){document.getElementById('authModal').classList.add('open');swAuth(t);}
+function closeAuth(){document.getElementById('authModal').classList.remove('open');}
+function swAuth(t){
+  document.getElementById('fLogin').style.display=t==='login'?'block':'none';
+  document.getElementById('fReg').style.display=t==='register'?'block':'none';
+  document.getElementById('atLogin').classList.toggle('active',t==='login');
+  document.getElementById('atReg').classList.toggle('active',t==='register');
+}
+function doRegister(){
+  const name=v('r_name'),guard=v('r_guard'),sp=v('r_sp'),gp=v('r_gp'),stage=v('r_stage'),email=v('r_email'),pass=v('r_pass'),pass2=v('r_pass2');
+  const m=document.getElementById('rMsg');
+  if(!name||!guard||!sp||!gp||!stage||!email||!pass||!pass2){showMsg(m,'اكمل جميع الحقول','err');return;}
+  if(!/^01\d{9}$/.test(sp)||!/^01\d{9}$/.test(gp)){showMsg(m,'أرقام الهواتف يجب 11 رقم تبدأ بـ 01','err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showMsg(m,'بريد إلكتروني غير صالح','err');return;}
+  if(pass.length<6){showMsg(m,'كلمة المرور 6 أحرف على الأقل','err');return;}
+  if(pass!==pass2){showMsg(m,'كلمتا المرور غير متطابقتين','err');return;}
+  const users=loadUsers();
+  if(users.find(u=>u.email===email)){showMsg(m,'البريد مسجل مسبقاً','err');return;}
+  const code=''+Math.floor(1000+Math.random()*9000);
+  const uid='USR'+Date.now();
+  const user={id:uid,name,guard,sp,gp,stage,email,password:pass,verified:false,code,paidMonth:null,scores:[],lessonWatched:{},preExamsPassed:{},joinedAt:new Date().toLocaleDateString('ar-EG')};
+  users.push(user); saveUsers(users); CU=user;
+  showMsg(m,`تم إنشاء الحساب! الكود التجريبي: <strong>${code}</strong>`,'ok');
+  document.getElementById('verifyBlk').style.display='block';
+}
+function doVerify(){
+  const code=v('vCode');const m=document.getElementById('vMsg');
+  if(!CU){showMsg(m,'سجل أولاً','err');return;}
+  if(code!==CU.code){showMsg(m,'الكود غير صحيح ❌','err');return;}
+  const users=loadUsers();const idx=users.findIndex(u=>u.id===CU.id);
+  if(idx>-1){users[idx].verified=true;users[idx].code=null;saveUsers(users);CU=users[idx];}
+  showMsg(m,'تم التفعيل ✅','ok');
+  setTimeout(()=>{closeAuth();updateUI();navTo('home');toast('🎉 أهلاً '+CU.name+'!','ok');},700);
+}
+function doLogin(){
+  const email=v('l_email'),pass=v('l_pass');const m=document.getElementById('lMsg');
+  if(!email||!pass){showMsg(m,'ادخل البريد وكلمة المرور','err');return;}
+  const user=loadUsers().find(u=>u.email===email&&u.password===pass);
+  if(!user){showMsg(m,'بيانات الدخول غير صحيحة','err');return;}
+  if(!user.verified){showMsg(m,'الحساب غير مفعّل — راجع بريدك','err');return;}
+  CU=user;closeAuth();updateUI();navTo('home');toast('أهلاً '+CU.name+' 👋','ok');
+  checkNotifs();
+}
+function doLogout(){CU=null;updateUI();navTo('home');toast('تم تسجيل الخروج','info');}
+
+function updateUI(){
+  const a=document.getElementById('userArea');
+  if(CU){
+    a.innerHTML=`<div class="user-pill"><div class="udot"></div>${CU.name} <span class="bdg bg-b bsm">${CU.stage||''}</span></div><button class="btn bgh bsm" onclick="doLogout()">خروج</button>`;
+    document.getElementById('stageLabel').textContent='🎓 '+CU.stage;
+    const paid=CU.paidMonth===curMonth;
+    document.getElementById('payStatusBadge').textContent=paid?'✅ مشترك هذا الشهر':'❌ غير مشترك';
+    document.getElementById('payStatusBadge').className='bdg '+(paid?'bg-g':'bg-r');
+    checkForAcceptedPayment();
+    checkNotifs();
+  } else {
+    a.innerHTML=`<button class="btn bp bsm" onclick="openAuth('login')">دخول</button><button class="btn bo bsm" onclick="openAuth('register')">حساب جديد</button>`;
+    document.getElementById('stageLabel').textContent='سجل دخولك';
+    document.getElementById('payStatusBadge').textContent='⏳ غير مشترك';
+    document.getElementById('payStatusBadge').className='bdg bg-gray';
+  }
+}
+
+// ══ CHECK ACCEPTED PAYMENT ══
+function checkForAcceptedPayment(){
+  if(!CU)return;
+  const pays=loadPayments().filter(p=>p.studentId===CU.id&&p.month===curMonth&&p.status==='accepted');
+  if(pays.length&&CU.paidMonth!==curMonth){
+    const users=loadUsers();const idx=users.findIndex(u=>u.id===CU.id);
+    if(idx>-1){users[idx].paidMonth=curMonth;saveUsers(users);CU=users[idx];}
+  }
+}
+
+// ══ LESSONS ══
+let lessonTab='vids';
+function switchLessonTab(t){
+  lessonTab=t;
+  document.getElementById('ltab-vids').classList.toggle('active',t==='vids');
+  document.getElementById('ltab-exams').classList.toggle('active',t==='exams');
+  document.getElementById('lessonsVidGrid').style.display=t==='vids'?'grid':'none';
+  document.getElementById('lessonsExamGrid').style.display=t==='exams'?'grid':'none';
+}
+
+function renderLessons(){
+  checkForAcceptedPayment();
+  const vids=loadVideos();
+  const exams=loadExams();
+  const stage=CU?.stage||'';
+  const paid=CU&&CU.paidMonth===curMonth;
+  const stageVids=vids.filter(v=>!stage||v.stage===stage).sort((a,b)=>a.order-b.order||0);
+  const stageExams=exams.filter(e=>!stage||e.stage===stage);
+
+  // Videos
+  const vg=document.getElementById('lessonsVidGrid');
+  if(!stageVids.length){vg.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">لا توجد فيديوهات لهذه المرحلة حتى الآن</div>';} else {
+    vg.innerHTML=stageVids.map((vid,i)=>{
+      const vidIdx=i+1;
+      // check if can watch: paid + (first video OR passed prev exam)
+      const prevExamPassed=vidIdx===1||!!(CU&&CU.preExamsPassed&&CU.preExamsPassed[stageVids[i-1]?.id]);
+      const canWatch=paid&&prevExamPassed;
+      const prevExamObj=vidIdx>1?stageExams.find(e=>e.linkedVideoId===stageVids[i-1]?.id):null;
+      let lockReason='';
+      if(!paid)lockReason='يتطلب اشتراك هذا الشهر';
+      else if(vidIdx>1&&!prevExamPassed)lockReason='يجب اجتياز امتحان الدرس السابق أولاً';
+      return `<div class="lesson-card">
+        <div class="lc-head">
+          <div class="lc-num">${vidIdx}</div>
+          <div class="lc-info"><h4>${vid.name}</h4><p>${vid.stage} • ${vid.month||''} • ${vid.duration||'—'}</p></div>
+          <span class="bdg bg-b">${vid.stage}</span>
+        </div>
+        ${canWatch
+          ?`<div class="lc-body"><button class="btn bp bsm" onclick="openVid('${vid.id}')">▶️ مشاهدة</button></div>`
+          :`<div class="lc-lock">🔒 ${lockReason} ${!paid?`— <button class="btn bg bsm" onclick="navTo('payment')" style="margin-inline-start:6px">اشترك</button>`:''}</div>`
+        }
+      </div>`;
+    }).join('');
+  }
+
+  // Exams in lessons tab
+  const eg=document.getElementById('lessonsExamGrid');
+  if(!stageExams.length){eg.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">لا توجد امتحانات لهذه المرحلة حتى الآن</div>';} else {
+    eg.innerHTML=stageExams.map(exam=>{
+      const alreadyPassed=CU&&CU.preExamsPassed&&CU.preExamsPassed[exam.linkedVideoId||exam.id];
+      const canTake=paid;
+      return `<div class="lesson-card">
+        <div class="lc-head">
+          <div class="lc-num" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">📝</div>
+          <div class="lc-info"><h4>${exam.name}</h4><p>${exam.stage} • ${exam.numQ||exam.questions?.length||0} سؤال</p></div>
+          ${alreadyPassed?'<span class="bdg bg-g">✅ اجتزته</span>':'<span class="bdg bg-gold">لم يُحل</span>'}
+        </div>
+        ${canTake
+          ?`<div class="lc-body"><button class="btn bp bsm" onclick="startExam('${exam.id}')">ابدأ الامتحان 📝</button>${alreadyPassed?'<span style="color:var(--green);font-size:13px">✅ اجتزت هذا الامتحان</span>':''}</div>`
+          :`<div class="lc-lock">🔒 يتطلب اشتراك هذا الشهر — <button class="btn bg bsm" onclick="navTo('payment')" style="margin-inline-start:6px">اشترك</button></div>`
+        }
+      </div>`;
+    }).join('');
+  }
+}
+
+function renderAllExams(){
+  checkForAcceptedPayment();
+  const exams=loadExams();
+  const stage=CU?.stage||'';
+  const paid=CU&&CU.paidMonth===curMonth;
+  const filtered=exams.filter(e=>!stage||e.stage===stage);
+  const g=document.getElementById('allExamsGrid');
+  if(!filtered.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">لا توجد امتحانات متاحة حتى الآن</div>';return;}
+  g.innerHTML=filtered.map(exam=>{
+    const passed=CU&&CU.preExamsPassed&&CU.preExamsPassed[exam.linkedVideoId||exam.id];
+    const scoreEntry=CU&&CU.scores?CU.scores.filter(s=>s.examId===exam.id):[];
+    const bestScore=scoreEntry.length?Math.max(...scoreEntry.map(s=>s.score)):null;
+    return `<div class="lesson-card">
+      <div class="lc-head">
+        <div class="lc-num" style="background:linear-gradient(135deg,var(--gold),var(--gold2))">📝</div>
+        <div class="lc-info"><h4>${exam.name}</h4><p>${exam.stage} • ${exam.questions?.length||0} سؤال</p></div>
+        ${passed?'<span class="bdg bg-g">✅ ناجح</span>':''}
+      </div>
+      <div class="lc-body">
+        ${paid
+          ?`<button class="btn bp bsm" onclick="startExam('${exam.id}')">ابدأ ${passed?'مرة أخرى':''} 📝</button>${bestScore!==null?`<span style="color:var(--gold);font-size:13px">أفضل درجة: ${bestScore}</span>`:''}`
+          :`<button class="btn bg bsm" onclick="navTo('payment')">اشترك للوصول</button>`
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══ VIDEO PLAYER ══
+function openVid(vid_id){
+  if(!CU){toast('سجل دخولك أولاً','err');return;}
+  if(CU.paidMonth!==curMonth){toast('يتطلب اشتراك هذا الشهر 💳','err');return;}
+  const vids=loadVideos();const vid=vids.find(v=>v.id==vid_id||v.id===vid_id);
+  if(!vid){toast('الفيديو غير موجود','err');return;}
+  const el=document.getElementById('mainVid');
+  el.src=vid.dataUrl||'';
+  document.getElementById('vidTitle').textContent=vid.name;
+  document.getElementById('vidWM').textContent=CU.name+' | '+CU.id;
+  positionWatermark();
+  document.getElementById('vidStudentInfo').textContent='👤 '+CU.name+' | 🆔 '+CU.id.slice(-6);
+  document.getElementById('vidModal').classList.add('open');
+  el.play();
+  startWatermarkMove();
+  setupAntiCapture();
+}
+let wmInterval=null;
+function positionWatermark(){
+  const wm=document.getElementById('vidWM');
+  wm.style.top=Math.random()*70+5+'%';
+  wm.style.right=Math.random()*60+5+'%';
+}
+function startWatermarkMove(){
+  if(wmInterval)clearInterval(wmInterval);
+  wmInterval=setInterval(positionWatermark,5000);
+}
+function closeVid(){
+  document.getElementById('vidModal').classList.remove('open');
+  const el=document.getElementById('mainVid');
+  el.pause();el.src='';
+  if(wmInterval)clearInterval(wmInterval);
+  document.getElementById('vidBlackout').classList.remove('show');
+}
+function changeSpeed(){
+  const s=parseFloat(document.getElementById('speedSel').value);
+  document.getElementById('mainVid').playbackRate=s;
+}
+function changeQuality(){
+  // Quality simulation — in real HLS streaming this would switch streams
+  toast('تم تغيير الجودة','info');
+}
+
+// Anti capture
+function setupAntiCapture(){
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      document.getElementById('vidBlackout').classList.add('show');
+      document.getElementById('mainVid').pause();
+    } else {
+      document.getElementById('vidBlackout').classList.remove('show');
+    }
+  });
+  // Keyboard shortcuts that indicate screenshot (PrintScreen)
+  document.addEventListener('keyup',e=>{
+    if(e.key==='PrintScreen'){
+      document.getElementById('vidBlackout').classList.add('show');
+      setTimeout(()=>document.getElementById('vidBlackout').classList.remove('show'),2000);
+      toast('⚠️ التصوير ممنوع','err');
+    }
+  });
+}
+
+// ══ EXAM PLAYER ══
+let activeExam=null,examAnswers={},examCurrent=0,examTimer=null;
+
+function startExam(examId){
+  if(!CU){toast('سجل دخولك أولاً','err');return;}
+  if(CU.paidMonth!==curMonth){toast('يتطلب اشتراك هذا الشهر','err');return;}
+  const exams=loadExams();const exam=exams.find(e=>e.id==examId||e.id===examId);
+  if(!exam||!exam.questions||!exam.questions.length){toast('هذا الامتحان لا يحتوي أسئلة بعد','info');return;}
+  activeExam=exam;examAnswers={};examCurrent=0;
+  document.getElementById('examTitle').textContent=exam.name;
+  document.getElementById('examSubtitle').textContent=exam.stage+' • '+exam.questions.length+' سؤال';
+  document.getElementById('examResult').style.display='none';
+  document.getElementById('examSubmitArea').style.display='none';
+  document.getElementById('examModal').classList.add('open');
+  renderExamQuestion();
+  if(exam.timeMinutes){startExamTimer(exam.timeMinutes*60);}
+}
+
+function renderExamQuestion(){
+  const q=activeExam.questions[examCurrent];
+  const total=activeExam.questions.length;
+  // Dots
+  document.getElementById('examDots').innerHTML=activeExam.questions.map((_,i)=>`
+    <div class="ep-dot ${i===examCurrent?'current':examAnswers[i]!==undefined?'done':''}" onclick="jumpQ(${i})">${i+1}</div>
+  `).join('');
+  // Question
+  let html='';
+  if(q.imgData){html+=`<div class="q-img-wrap"><img src="${q.imgData}" onclick="window.open('${q.imgData}')"/></div>`;}
+  html+=`<div style="font-size:16px;font-weight:700;margin-bottom:16px;line-height:1.7">${examCurrent+1}. ${q.text||''}</div>`;
+  // Choices
+  const letters=['أ','ب','ج','د'];
+  if(q.choices&&q.choices.length){
+    q.choices.forEach((ch,ci)=>{
+      let cls='choice-btn';
+      if(examAnswers[examCurrent]!==undefined){
+        if(ci===q.correct)cls+=' correct';
+        else if(ci===examAnswers[examCurrent]&&ci!==q.correct)cls+=' wrong-ans';
+      } else if(examAnswers[examCurrent]===ci) cls+=' selected';
+      html+=`<button class="${cls}" onclick="pickAnswer(${ci})" ${examAnswers[examCurrent]!==undefined?'disabled':''}>
+        <div class="choice-letter">${letters[ci]||ci+1}</div>${ch}
+      </button>`;
+    });
+  }
+  // Explanation after answering
+  if(examAnswers[examCurrent]!==undefined&&q.explanation){
+    html+=`<div style="background:#22c55e12;border:1px solid #22c55e30;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:var(--green)">💡 ${q.explanation}</div>`;
+  }
+  document.getElementById('examQBody').innerHTML=html;
+  // Nav buttons
+  document.getElementById('examPrev').style.display=examCurrent>0?'inline-flex':'none';
+  document.getElementById('examNext').style.display=examCurrent<total-1?'inline-flex':'none';
+  // Submit
+  const allAnswered=Object.keys(examAnswers).length===total;
+  document.getElementById('examSubmitArea').style.display=allAnswered&&examCurrent===total-1?'block':'none';
+}
+
+function pickAnswer(ci){
+  if(examAnswers[examCurrent]!==undefined)return;
+  examAnswers[examCurrent]=ci;
+  renderExamQuestion();
+  if(examCurrent<activeExam.questions.length-1){
+    setTimeout(()=>{examCurrent++;renderExamQuestion();},800);
+  }
+}
+function examNav(dir){examCurrent=Math.max(0,Math.min(activeExam.questions.length-1,examCurrent+dir));renderExamQuestion();}
+function jumpQ(i){examCurrent=i;renderExamQuestion();}
+
+function submitExam(){
+  if(!activeExam||!CU)return;
+  if(examTimer)clearInterval(examTimer);
+  let correct=0,total=activeExam.questions.length;
+  activeExam.questions.forEach((q,i)=>{if(examAnswers[i]===q.correct)correct++;});
+  const pct=Math.round(correct/total*100);
+  const passed=pct>=50;
+  // Save score
+  const users=loadUsers();const idx=users.findIndex(u=>u.id===CU.id);
+  if(idx>-1){
+    users[idx].scores=users[idx].scores||[];
+    users[idx].scores.push({examId:activeExam.id,exam:activeExam.name,score:correct,full:total,pct,date:new Date().toLocaleDateString('ar-EG')});
+    if(passed&&activeExam.linkedVideoId){users[idx].preExamsPassed=users[idx].preExamsPassed||{};users[idx].preExamsPassed[activeExam.linkedVideoId]=true;}
+    saveUsers(users);CU=users[idx];
+  }
+  document.getElementById('examResult').style.display='block';
+  document.getElementById('examResult').innerHTML=`
+    <div style="text-align:center;padding:20px;background:${passed?'#22c55e12':'#f43f5e12'};border:1px solid ${passed?'#22c55e30':'#f43f5e30'};border-radius:14px">
+      <div style="font-size:56px;margin-bottom:10px">${passed?'🎉':'😞'}</div>
+      <div style="font-family:'Tajawal',sans-serif;font-size:24px;font-weight:900;color:${passed?'var(--green)':'var(--red)'}">${correct} / ${total}</div>
+      <div style="font-size:32px;font-weight:900;color:${passed?'var(--green)':'var(--red)'};">${pct}%</div>
+      <div style="color:var(--muted);margin-top:6px;font-size:14px">${passed?'✅ مبروك! اجتزت الامتحان':'❌ لم تجتز — حاول مرة أخرى'}</div>
+      ${passed&&activeExam.linkedVideoId?'<div style="color:var(--green);font-size:13px;margin-top:8px">🔓 تم فتح الفيديو التالي!</div>':''}
+      <button class="btn bgh bsm" style="margin-top:12px" onclick="closeExam()">إغلاق</button>
+    </div>`;
+  document.getElementById('examSubmitArea').style.display='none';
+  updateUI();
+  // Push notification
+  const nifs=loadNotifs();
+  nifs.unshift({id:Date.now(),type:'exam',title:'نتيجة امتحان: '+activeExam.name,body:correct+'/'+total+' — '+pct+'%',time:new Date().toLocaleString('ar-EG'),read:false});
+  saveNotifs(nifs);checkNotifs();
+}
+
+function closeExam(){
+  document.getElementById('examModal').classList.remove('open');
+  if(examTimer)clearInterval(examTimer);
+  activeExam=null;examAnswers={};examCurrent=0;
+}
+
+function startExamTimer(secs){
+  let remaining=secs;
+  const el=document.getElementById('examTimer');
+  examTimer=setInterval(()=>{
+    remaining--;
+    const m=Math.floor(remaining/60),s=remaining%60;
+    el.textContent=m+':'+(s<10?'0':'')+s;
+    if(remaining<=0){clearInterval(examTimer);submitExam();}
+    if(remaining<=60)el.style.color='var(--red)';
+  },1000);
+}
+
+// ══ ASK SYSTEM ══
+async function sendQuestion(){
+  const m=document.getElementById('askMsg');
+  if(!CU){showMsg(m,'سجل دخولك أولاً','err');return;}
+  const text=document.getElementById('askText').value.trim();
+  const imgFile=document.getElementById('askImg').files[0];
+  const audioFile=document.getElementById('askAudio').files[0];
+  if(!text&&!imgFile&&!audioFile){showMsg(m,'اكتب سؤالاً أو ارفع ملفاً','err');return;}
+  let imgData=null,audioData=null;
+  if(imgFile)imgData=await readFile(imgFile);
+  if(audioFile)audioData=await readFile(audioFile);
+  const qs=loadQuestions();
+  const q={id:Date.now(),studentId:CU.id,studentName:CU.name,stage:CU.stage,text,imgData,audioData,reply:null,replyImg:null,replyAudio:null,replyText:null,time:new Date().toLocaleString('ar-EG'),read:false};
+  qs.unshift(q);saveQuestions(qs);
+  document.getElementById('askText').value='';
+  document.getElementById('askImg').value='';
+  document.getElementById('askAudio').value='';
+  showMsg(m,'✅ تم إرسال السؤال! المستر سيرد قريباً','ok');
+  renderThreads();toast('تم إرسال سؤالك 📨','ok');
+}
+
+function renderThreads(){
+  const box=document.getElementById('askThreads');
+  if(!CU){box.innerHTML='<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">سجل دخولك لعرض أسئلتك</div>';return;}
+  const qs=loadQuestions().filter(q=>q.studentId===CU.id);
+  if(!qs.length){box.innerHTML='<div style="text-align:center;padding:24px;color:var(--muted);font-size:13px">لا توجد أسئلة مرسلة بعد</div>';return;}
+  box.innerHTML=qs.map(q=>`
+    <div class="thread-card ${q.reply&&!q.readReply?'unread':''}">
+      <div class="thr-q">${q.text||'[صورة/صوت]'}</div>
+      ${q.imgData?`<img src="${q.imgData}" class="img-thumb" onclick="window.open('${q.imgData}')"/>`:''}
+      ${q.audioData?`<audio controls src="${q.audioData}" style="width:100%;margin-top:6px"></audio>`:''}
+      <div class="thr-meta">${q.time}</div>
+      ${q.reply||q.replyImg||q.replyAudio?`
+        <div class="thr-reply">
+          <div style="color:var(--primary);font-weight:700;font-size:12px;margin-bottom:6px">💬 رد المستر:</div>
+          ${q.replyText?`<div style="font-size:13px;line-height:1.7">${q.replyText}</div>`:''}
+          ${q.replyImg?`<img src="${q.replyImg}" class="img-thumb" style="width:100%;height:auto;max-height:200px;object-fit:contain;margin-top:6px" onclick="window.open('${q.replyImg}')"/>`:''}
+          ${q.replyAudio?`<audio controls src="${q.replyAudio}" style="width:100%;margin-top:6px"></audio>`:''}
+        </div>`:'<div class="thr-meta" style="margin-top:6px">⏳ في انتظار الرد</div>'}
+    </div>
+  `).join('');
+}
+
+// ══ NOTIFICATIONS ══
+function checkNotifs(){
+  const nifs=loadNotifs();
+  // Check for replies to student questions
+  if(CU){
+    const qs=loadQuestions().filter(q=>q.studentId===CU.id&&(q.replyText||q.replyImg||q.replyAudio)&&!q.readReply);
+    qs.forEach(q=>{
+      const nifs2=loadNotifs();
+      if(!nifs2.find(n=>n.qid===q.id)){
+        nifs2.unshift({id:Date.now(),qid:q.id,type:'reply',title:'رد المستر على سؤالك',body:q.replyText?q.replyText.slice(0,50):'[رد بصورة/صوت]',time:new Date().toLocaleString('ar-EG'),read:false});
+        saveNotifs(nifs2);
+      }
+    });
+    // Check for new videos
+    const vids=loadVideos().filter(v=>v.stage===CU.stage&&!lso('SEEN_VIDS')[v.id]);
+    if(vids.length){
+      const nifs3=loadNotifs();
+      if(!nifs3.find(n=>n.type==='newvid'&&n.time?.includes(new Date().toLocaleDateString()))){
+        // Already have today's notif or no new vids
+      }
+    }
+  }
+  const all=loadNotifs();
+  const unread=all.filter(n=>!n.read).length;
+  const dot=document.getElementById('notifDot');
+  if(dot)dot.classList.toggle('show',unread>0);
+  const list=document.getElementById('notifList');
+  if(!list)return;
+  if(!all.length){list.innerHTML='<div style="padding:16px;color:var(--muted);font-size:13px;text-align:center">لا توجد إشعارات</div>';return;}
+  list.innerHTML=all.slice(0,10).map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}" onclick="markNotifRead(${n.id})">
+      <div style="font-weight:700;font-size:13px">${n.title}</div>
+      <div style="color:var(--muted);font-size:12px;margin-top:3px">${n.body||''}</div>
+      <div style="color:var(--muted);font-size:11px;margin-top:4px">${n.time||''}</div>
+    </div>
+  `).join('');
+}
+function toggleNotifPanel(){document.getElementById('notifPanel').classList.toggle('open');}
+function markNotifRead(id){
+  const nifs=loadNotifs();const idx=nifs.findIndex(n=>n.id===id);
+  if(idx>-1){nifs[idx].read=true;saveNotifs(nifs);}checkNotifs();
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.notif-bell'))document.querySelectorAll('.notif-panel').forEach(x=>x.classList.remove('open'));});
+
+// ══ PAYMENT ══
+async function sha256(file){const buf=await file.arrayBuffer();const hash=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');}
+function prevProof(input){
+  if(!input.files[0])return;
+  const fr=new FileReader();
+  fr.onload=e=>{document.getElementById('proofPrev').innerHTML=`<img src="${e.target.result}" style="max-width:100%;max-height:180px;border-radius:10px"/>`;};
+  fr.readAsDataURL(input.files[0]);
+}
+async function submitPayment(){
+  const m=document.getElementById('payMsg');
+  if(!CU){showMsg(m,'سجل دخولك أولاً','err');return;}
+  const phone=v('payPhone');const file=document.getElementById('proofFile').files[0];
+  if(!phone||!/^01\d{9}$/.test(phone)){showMsg(m,'أدخل رقم هاتف صحيح','err');return;}
+  if(!file){showMsg(m,'ارفع صورة إثبات التحويل','err');return;}
+  const hash=await sha256(file);
+  const used=lso(UP);
+  if(used[curMonth]&&used[curMonth][hash]){showMsg(m,'هذه الصورة مستخدمة لهذا الشهر','err');return;}
+  const fr=new FileReader();
+  fr.onload=e=>{
+    const pays=loadPayments();
+    pays.push({id:Date.now(),studentId:CU.id,studentName:CU.name,studentEmail:CU.email,phone,month:curMonth,stage:CU.stage,status:'pending',proofImg:e.target.result,hash,createdAt:new Date().toLocaleString('ar-EG')});
+    sv(PK,pays);
+    const u2=lso(UP);u2[curMonth]=u2[curMonth]||{};u2[curMonth][hash]=true;sv(UP,u2);
+    showMsg(m,'✅ تم إرسال الطلب! سيتم المراجعة والتفعيل قريباً','ok');
+    const steps=document.querySelectorAll('#paySteps .pstep');
+    steps.forEach((s,i)=>{s.className='pstep'+(i<2?' done':i===2?' active':'');});
+    renderPayHistory();toast('تم إرسال طلب الاشتراك 💳','ok');
+  };
+  fr.readAsDataURL(file);
+}
+function renderPayHistory(){
+  const box=document.getElementById('payHistory');
+  if(!CU){box.innerHTML='<div style="color:var(--muted);font-size:13px">سجل دخولك</div>';return;}
+  const pays=loadPayments().filter(p=>p.studentId===CU.id).reverse();
+  if(!pays.length){box.innerHTML='<div style="color:var(--muted);font-size:13px;text-align:center;padding:16px">لا توجد طلبات</div>';return;}
+  box.innerHTML=pays.map(p=>`
+    <div style="padding:11px;background:var(--bg);border-radius:11px;margin-bottom:8px;border:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:700;font-size:13px">${fmtM(p.month)}</div><div style="color:var(--muted);font-size:11px">${p.createdAt}</div></div>
+        <span class="bdg ${p.status==='accepted'?'bg-g':p.status==='rejected'?'bg-r':'bg-gold'}">${p.status==='accepted'?'✅ مقبول':p.status==='rejected'?'❌ مرفوض':'⏳ انتظار'}</span>
+      </div>
+    </div>`).join('');
+  checkForAcceptedPayment();updateUI();
+}
+function renderPayOffers(){
+  const offers=loadOffers();const box=document.getElementById('payOffers');if(!box)return;
+  const now=new Date();const ac=offers.filter(o=>new Date(o.until)>=now);
+  box.innerHTML=ac.length?ac.map(o=>`<div style="padding:11px;background:var(--gold-glow);border:1px solid #f5a62330;border-radius:11px;margin-bottom:8px"><div style="font-weight:900;color:var(--gold)">${o.title}</div><div style="color:var(--muted);font-size:12px">${o.details}</div></div>`).join(''):'<div style="color:var(--muted);font-size:13px">لا توجد عروض حالياً</div>';
+}
+function renderHomeOffers(){
+  const offers=loadOffers();const box=document.getElementById('homeOffers');if(!box)return;
+  const now=new Date();const ac=offers.filter(o=>new Date(o.until)>=now);
+  if(!ac.length){box.innerHTML='<div style="color:var(--muted)">لا توجد عروض حالياً</div>';return;}
+  box.innerHTML=ac.map(o=>`
+    <div class="card" style="border-color:var(--gold)30;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#f5a62308,transparent);pointer-events:none"></div>
+      <div style="display:flex;align-items:flex-start;gap:12px;position:relative">
+        <div style="font-size:36px">🎁</div>
+        <div style="flex:1">
+          <div style="font-weight:900;color:var(--gold);font-size:17px">${o.title}</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:3px">${o.details}</div>
+          <div style="color:var(--muted);font-size:12px;margin-top:6px">📅 ساري حتى: ${o.until}</div>
+        </div>
+        ${o.discount?`<div style="background:var(--gold-glow);border:1px solid #f5a62340;border-radius:10px;padding:6px 12px;text-align:center;flex-shrink:0"><div style="font-weight:900;font-size:20px;color:var(--gold)">${o.discount}%</div><div style="font-size:10px;color:var(--muted)">خصم</div></div>`:''}
+      </div>
+    </div>`).join('');
+}
+
+// ══ SCORES ══
+function renderScores(){
+  if(!CU){document.getElementById('scoresTable').innerHTML='<div style="text-align:center;padding:28px;color:var(--muted)">سجل دخولك لعرض درجاتك</div>';return;}
+  checkForAcceptedPayment();
+  const scores=CU.scores||[];
+  if(!scores.length){document.getElementById('scoresTable').innerHTML='<div style="text-align:center;padding:28px;color:var(--muted)">لا توجد درجات بعد</div>';return;}
+  let sum=0,full=0;scores.forEach(s=>{sum+=s.score;full+=s.full;});
+  document.getElementById('sc_total').textContent=sum;
+  document.getElementById('sc_avg').textContent=full?Math.round(sum/full*100)+'%':'0%';
+  document.getElementById('sc_cnt').textContent=scores.length;
+  document.getElementById('scoresTable').innerHTML=`<table class="stbl"><thead><tr><th>الامتحان</th><th>الدرجة</th><th>من</th><th>النسبة</th><th>التاريخ</th></tr></thead><tbody>`
+    +scores.map(s=>{const p=Math.round(s.score/s.full*100);return`<tr><td>${s.exam||'—'}</td><td style="font-weight:900;color:${p>=50?'var(--green)':'var(--red)'}">${s.score}</td><td>${s.full}</td><td><div>${p}%</div><div class="pbar"><div class="pbar-f" style="width:${p}%"></div></div></td><td style="color:var(--muted);font-size:11px">${s.date||'—'}</td></tr>`;}).join('')
+    +'</tbody></table>';
+  // Sub status
+  const paid=CU.paidMonth===curMonth;
+  document.getElementById('subStatus').innerHTML=paid
+    ?`<div style="font-size:40px;margin-bottom:6px">✅</div><div style="font-weight:900;color:var(--green)">مشترك هذا الشهر</div><div style="color:var(--muted);font-size:12px;margin-top:4px">${fmtM(curMonth)}</div>`
+    :`<div style="font-size:40px;margin-bottom:6px">❌</div><div style="font-weight:900;color:var(--red)">غير مشترك هذا الشهر</div><button class="btn bp bsm" style="margin-top:10px" onclick="navTo('payment')">اشترك الآن</button>`;
+}
+function exportScores(){
+  if(!CU||!CU.scores?.length){toast('لا توجد درجات','err');return;}
+  const rows=[['الامتحان','الدرجة','من','النسبة','التاريخ']];
+  CU.scores.forEach(s=>rows.push([s.exam,s.score,s.full,Math.round(s.score/s.full*100)+'%',s.date]));
+  const csv=rows.map(r=>r.map(x=>`"${String(x||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  const a=document.createElement('a');a.href=url;a.download='درجاتي.csv';a.click();URL.revokeObjectURL(url);
+  toast('تم التصدير ✅','ok');
+}
+
+// ══ HELPERS ══
+function v(id){return(document.getElementById(id)||{}).value?.trim()||'';}
+function showMsg(el,text,type){el.innerHTML=`<div class="msg ${type}">${text}</div>`;}
+function readFile(file){return new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(file);});}
+function toast(text,type='info'){
+  const c=document.getElementById('tc');const t=document.createElement('div');t.className='ti';
+  const cols={ok:'#22c55e',err:'#f43f5e',info:'#4f8ef7'};
+  t.style.borderColor=(cols[type]||'#4f8ef7')+'40';
+  t.innerHTML=`<span style="color:${cols[type]||'#4f8ef7'}">${type==='ok'?'✅':type==='err'?'❌':'ℹ️'}</span>${text}`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(110%)';t.style.transition='.3s';setTimeout(()=>t.remove(),300);},3500);
+}
+
+// ══ INIT ══
+document.getElementById('curMonthTxt').textContent=fmtM(curMonth);
+renderHomeOffers();updateUI();
+setInterval(()=>{if(CU){checkForAcceptedPayment();checkNotifs();}},30000);
+</script>
+</body>
+</html>
